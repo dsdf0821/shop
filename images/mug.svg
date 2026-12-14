@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="background" x1="88" y1="54" x2="526" y2="572" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8F1E4"/>
+      <stop offset="1" stop-color="#E9D7C1"/>
+    </linearGradient>
+    <linearGradient id="cup" x1="177" y1="245" x2="437" y2="474" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F1E5"/>
+      <stop offset=".48" stop-color="#E9E0D0"/>
+      <stop offset="1" stop-color="#BFC8AD"/>
+    </linearGradient>
+    <linearGradient id="inside" x1="227" y1="244" x2="393" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#536A56"/>
+      <stop offset=".54" stop-color="#344A3B"/>
+      <stop offset="1" stop-color="#26392F"/>
+    </linearGradient>
+    <linearGradient id="handle" x1="408" y1="289" x2="485" y2="399" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E5DDCC"/>
+      <stop offset="1" stop-color="#AAB79F"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="96" y1="196" x2="187" y2="280" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#94A783"/>
+      <stop offset="1" stop-color="#526C55"/>
+    </linearGradient>
+    <filter id="shadow" x="125" y="406" width="369" height="110" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+
+  <rect width="600" height="600" rx="28" fill="url(#background)"/>
+  <circle cx="414" cy="177" r="118" fill="#E9AE91" opacity=".8"/>
+  <circle cx="414" cy="177" r="91" fill="#F0BEA1" opacity=".55"/>
+
+  <path d="M124 278C91 249 83 216 91 188C123 202 147 225 157 258C143 255 132 262 124 278Z" fill="url(#leaf)"/>
+  <path d="M157 267C153 229 166 202 192 184C207 218 203 249 184 274C176 264 166 261 157 267Z" fill="#7F9875"/>
+  <path d="M121 276C144 253 165 235 188 214" stroke="#D8DDC7" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+  <path d="M158 267L177 220" stroke="#D8DDC7" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+
+  <path d="M267 205C247 185 247 164 263 143" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+  <path d="M315 195C300 173 303 151 321 129" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+  <path d="M359 204C350 184 357 166 376 150" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" opacity=".65"/>
+
+  <ellipse cx="314" cy="455" rx="165" ry="39" fill="#5A5143" opacity=".25" filter="url(#shadow)"/>
+  <path d="M405 286C468 274 499 303 489 351C482 390 452 408 411 399L402 379C437 388 458 373 463 347C469 317 451 302 412 309L405 286Z" fill="url(#handle)"/>
+  <path d="M414 307C451 301 469 315 464 345C460 369 444 378 416 372" stroke="#F8F2E6" stroke-width="8" stroke-linecap="round" opacity=".72"/>
+
+  <path d="M187 265C190 254 210 247 237 246L381 247C402 248 416 255 419 267L406 416C403 452 377 474 342 477L244 475C211 472 188 451 185 418L175 280C174 273 178 268 187 265Z" fill="url(#cup)"/>
+  <path d="M185 278C223 295 363 303 414 275L406 416C403 450 378 468 343 471L246 469C215 466 194 448 191 418L182 287C181 283 182 280 185 278Z" fill="url(#cup)"/>
+  <path d="M177 267C180 247 221 237 291 238C355 238 405 247 419 263C430 278 406 290 366 296C308 305 226 296 192 283C180 278 175 273 177 267Z" fill="#F8F3E9"/>
+  <path d="M190 267C197 255 235 249 289 249C342 249 387 255 405 265C392 278 348 285 298 285C247 285 207 278 190 267Z" fill="url(#inside)"/>
+  <path d="M207 265C233 258 271 256 304 257" stroke="#91A083" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+  <path d="M202 294C209 350 214 404 220 432" stroke="#FFFDF6" stroke-width="10" stroke-linecap="round" opacity=".68"/>
+  <path d="M384 301C380 349 376 402 371 433" stroke="#9DAA91" stroke-width="8" stroke-linecap="round" opacity=".38"/>
+  <path d="M230 448C261 459 327 461 356 450" stroke="#A8B49B" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+  <path d="M253 320C277 326 307 328 331 325" stroke="#FBF8EE" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+
+  <ellipse cx="308" cy="480" rx="77" ry="10" fill="#7B8A72" opacity=".24"/>
+  <path d="M136 495C179 520 227 534 279 536" stroke="#FFF9ED" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  <circle cx="458" cy="465" r="4" fill="#FFF9ED" opacity=".8"/>
+  <circle cx="478" cy="445" r="2.5" fill="#FFF9ED" opacity=".8"/>
+</svg>

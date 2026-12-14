@@ -116,21 +116,12 @@ main {
   background: #fffefa;
 }
 
-.product-art {
-  display: grid;
-  min-height: 245px;
-  place-items: center;
-  background: linear-gradient(145deg, #eee4d2, #f3d9c8 58%, #e8c6ad);
-  color: #456251;
-  font-size: 70px;
-}
-
-.product-card:nth-child(2) .product-art {
-  background: linear-gradient(145deg, #dce4d6, #cad8c8 58%, #b8cbb8);
-}
-
-.product-card:nth-child(3) .product-art {
-  background: linear-gradient(145deg, #e9e1d4, #d9d4c8 58%, #cbcbbb);
+.product-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #f0ece3;
+  object-fit: cover;
 }
 
 .product-info {
@@ -191,10 +182,6 @@ main {
   .product-grid {
     grid-template-columns: 1fr;
     gap: 15px;
-  }
-
-  .product-art {
-    min-height: 220px;
   }
 
   .products-section {

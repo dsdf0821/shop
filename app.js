@@ -14,10 +14,10 @@ async function showProducts() {
       const card = document.createElement("article");
       card.className = "product-card";
 
-      const art = document.createElement("div");
-      art.className = "product-art";
-      art.setAttribute("aria-hidden", "true");
-      art.textContent = "✳";
+      const image = document.createElement("img");
+      image.className = "product-image";
+      image.src = product.image;
+      image.alt = product.name;
 
       const info = document.createElement("div");
       info.className = "product-info";
@@ -29,7 +29,7 @@ async function showProducts() {
       price.textContent = `${product.price.toLocaleString("ko-KR")}원`;
 
       info.append(name, price);
-      card.append(art, info);
+      card.append(image, info);
       productList.append(card);
     }
   } catch (error) {
