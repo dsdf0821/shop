@@ -122,15 +122,14 @@ main {
   font: inherit;
 }
 
-.search-input:focus {
-  border-color: #70816f;
-  outline: 2px solid #70816f;
+:focus-visible {
+  outline: 3px solid #1a56db;
   outline-offset: 2px;
 }
 
 .products {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   margin: 0;
   padding: 0;
@@ -172,6 +171,7 @@ main {
 .add-button {
   margin-top: 14px;
   padding: 9px 13px;
+  min-height: 44px;
   border: 0;
   border-radius: 6px;
   background: #344b3d;
@@ -223,11 +223,16 @@ main {
   }
 
   .products {
-    grid-template-columns: 1fr;
     gap: 15px;
   }
 
   .products-section {
     padding-bottom: 65px;
+  }
+}
+
+@media (min-width: 800px) {
+  .products {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
