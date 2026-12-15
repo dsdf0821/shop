@@ -1,26 +1,14 @@
+import { filterProducts } from "./search.js";
+
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
-const searchInput = document.querySelector("#product-search");
+const searchInput = document.querySelector("#search");
+const resetButton = document.querySelector("#reset");
 
-function renderProducts(products, searchTerm = "") {
+function renderProducts(productsToShow) {
   productList.replaceChildren();
 
-  const search = searchTerm.trim().toLocaleLowerCase("ko-KR");
-  const matchingProducts = products.filter((product) => {
-    const name = typeof product.name === "string" ? product.name : String(product.name ?? "");
-    return name.toLocaleLowerCase("ko-KR").includes(search);
-  });
-
-  if (matchingProducts.length === 0) {
-    message.textContent = products.length === 0
-      ? "등록된 상품이 없습니다."
-      : "검색 결과가 없습니다.";
-    return;
-  }
-
-  message.textContent = "";
-
-  for (const product of matchingProducts) {
+  for (const product of productsToShow) {
     const productName = typeof product.name === "string" ? product.name : String(product.name ?? "");
     const item = document.createElement("li");
     item.className = "product-card";
@@ -54,9 +42,33 @@ function renderProducts(products, searchTerm = "") {
 }
 
 let products = [];
+let productsLoaded = false;
+
+function updateProductList() {
+  if (!productsLoaded) {
+    return;
+  }
+
+  const filteredProducts = filterProducts(products, searchInput.value);
+  renderProducts(filteredProducts);
+
+  if (filteredProducts.length === 0) {
+    message.textContent = products.length === 0
+      ? "등록된 상품이 없습니다."
+      : "검색 결과가 없습니다. 검색 초기화를 눌러 전체 상품을 보세요.";
+    return;
+  }
+
+  message.textContent = "";
+}
 
 searchInput.addEventListener("input", () => {
-  renderProducts(products, searchInput.value);
+  updateProductList();
+});
+
+resetButton.addEventListener("click", () => {
+  searchInput.value = "";
+  updateProductList();
 });
 
 async function initializeProducts() {
@@ -81,7 +93,8 @@ async function initializeProducts() {
       && Number.isInteger(product.price)
       && product.price >= 0,
     );
-    renderProducts(products, searchInput.value);
+    productsLoaded = true;
+    updateProductList();
   } catch (error) {
     productList.replaceChildren();
     message.textContent = "상품 데이터를 불러오지 못했습니다.";

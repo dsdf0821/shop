@@ -29,8 +29,11 @@
           </div>
           <p class="product-count">마음을 담은 세 가지</p>
         </div>
-        <label class="search-label" for="product-search">상품 검색</label>
-        <input id="product-search" class="search-input" type="search" placeholder="상품명을 입력하세요">
+        <label class="search-label" for="search">상품 검색</label>
+        <div class="search-controls">
+          <input id="search" class="search-input" type="search" placeholder="상품명을 입력하세요">
+          <button id="reset" class="reset-button" type="button">검색 초기화</button>
+        </div>
         <p id="message" class="status-message" role="status">상품을 불러오는 중이에요...</p>
         <ul id="products" class="products"></ul>
       </section>

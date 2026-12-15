@@ -111,15 +111,40 @@ main {
   font-weight: 600;
 }
 
-.search-input {
-  width: 100%;
+.search-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin-bottom: 12px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
   padding: 12px 14px;
   border: 1px solid #dcd7cb;
   border-radius: 8px;
   background: #fffefa;
   color: #263b32;
   font: inherit;
+}
+
+.reset-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #344b3d;
+  border-radius: 6px;
+  background: transparent;
+  color: #344b3d;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.reset-button:hover {
+  background: #344b3d;
+  color: #fffefa;
 }
 
 :focus-visible {
