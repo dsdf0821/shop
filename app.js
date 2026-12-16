@@ -1,8 +1,10 @@
 import { addItem, removeItem, setQuantity, summarize } from "./cart.js";
 import { filterProducts } from "./search.js";
+import { loadCart, saveCart } from "./storage.js";
 
 const productList = document.querySelector("#products");
 const message = document.querySelector("#message");
+const count = document.querySelector("#count");
 const searchInput = document.querySelector("#search");
 const resetButton = document.querySelector("#reset");
 const cartList = document.querySelector("#cart");
@@ -14,6 +16,7 @@ let productsLoaded = false;
 
 function renderProducts(productsToShow) {
   productList.replaceChildren();
+  count.textContent = `상품 ${productsToShow.length}개`;
 
   for (const product of productsToShow) {
     const productName = typeof product.name === "string" ? product.name : String(product.name ?? "");
@@ -134,6 +137,7 @@ function update(change) {
     return;
   }
 
+  saveCart(localStorage, state.cart);
   message.textContent = "";
   renderCart();
 }
@@ -192,7 +196,12 @@ async function initializeProducts() {
     );
     productsLoaded = true;
     updateProductList();
+    const { cart, warning } = loadCart(localStorage, products);
+    state.cart = cart;
     renderCart();
+    if (warning) {
+      message.textContent = warning;
+    }
   } catch (error) {
     productList.replaceChildren();
     message.textContent = "상품 데이터를 불러오지 못했습니다.";
