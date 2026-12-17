@@ -106,14 +106,7 @@ function renderCart() {
     quantityInput.step = "1";
     quantityInput.value = String(cartItem.quantity);
     quantityInput.addEventListener("change", () => {
-      update(() => {
-        const qty = parseInt(quantityInput.value, 10);
-        const item = state.cart.find((i) => i.productId === product.id);
-        if (item) {
-          item.quantity = qty;
-        }
-        return state.cart;
-      });
+      update(() => setQuantity(state.cart, product.id, Number(quantityInput.value)));
     });
     quantityControl.append(quantityLabel, quantityInput);
 
